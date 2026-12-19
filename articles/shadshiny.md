@@ -9,8 +9,12 @@ components behave like ordinary Shiny inputs.
 
 ``` r
 
-pak::pak("orijitghosh/shadshiny")
+install.packages("shadshiny")
 ```
+
+See
+[`vignette("installation")`](https://orijitghosh.github.io/shadshiny/articles/installation.md)
+for the development version.
 
 ## The page wrapper
 

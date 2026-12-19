@@ -2,6 +2,8 @@
 
 ## shadshiny 0.4.0
 
+CRAN release: 2026-12-11
+
 - Prepared for a first CRAN release. Every exported help page now has an
   example; those that need a running app build one inside
   `if (interactive())`. The

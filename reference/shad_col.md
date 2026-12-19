@@ -121,8 +121,8 @@ shad_col("Amount", format = shad_fmt_number(prefix = "$"))
 #>         suffix))
 #>     .cell_num(disp, num)
 #> }
-#> <bytecode: 0x5fdcef4b0c38>
-#> <environment: 0x5fdcef4afdc8>
+#> <bytecode: 0x557ab230d8a8>
+#> <environment: 0x557ab230ca70>
 #> attr(,"class")
 #> [1] "shad_fmt"
 #> 
@@ -159,7 +159,7 @@ shad_col("Status", cell = function(v, row) shad_badge(v))
 #> $cell
 #> function (v, row) 
 #> shad_badge(v)
-#> <environment: 0x5fdcef4a2ae8>
+#> <environment: 0x557ab22fb988>
 #> 
 #> attr(,"class")
 #> [1] "shad_col"

@@ -118,6 +118,15 @@ each help page and article that documents them says so:
 
 ## Installation
 
+Install the released version from CRAN:
+
+``` r
+
+install.packages("shadshiny")
+```
+
+Or the development version from GitHub:
+
 ``` r
 
 # install.packages("pak")
