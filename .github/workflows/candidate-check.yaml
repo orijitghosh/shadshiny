@@ -113,7 +113,12 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: candidate-src/shadshiny
-          extra-packages: any::rcmdcheck
+          # S7 1.0.1 needs R 4.2, so ggplot2, and plotly through it, can't be
+          # installed on R 4.1. Both are optional, and their tests skip there.
+          extra-packages: >-
+            any::rcmdcheck,
+            ggplot2=?ignore-before-r=4.2.0,
+            plotly=?ignore-before-r=4.2.0
           needs: check
 
       - name: install into an empty library and smoke-test it
