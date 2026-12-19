@@ -63,7 +63,7 @@ page_intro <- function() tagList(
 
 page_install <- function() tagList(
   shad_p("Install from the R console:"),
-  code_block("install", 'remotes::install_github("orijitghosh/shadshiny")'),
+  code_block("install", 'install.packages("shadshiny")'),
   shad_p("Then load it alongside Shiny and wrap your UI in ",
     shad_code("page_shad()"), ":"),
   code_block("usage", paste(

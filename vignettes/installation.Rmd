@@ -16,8 +16,13 @@ sits alongside Shiny, Bootstrap and bslib.
 
 ## Install
 
-shadshiny is not yet on CRAN. Install the development version from GitHub with
-any of:
+Install the released version from CRAN:
+
+```{r}
+install.packages("shadshiny")
+```
+
+Or install the development version from GitHub with either of:
 
 ```{r}
 # pak (recommended)

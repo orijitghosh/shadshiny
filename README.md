@@ -2,6 +2,8 @@
 
 <!-- badges: start -->
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![CRAN status](https://www.r-pkg.org/badges/version/shadshiny)](https://CRAN.R-project.org/package=shadshiny)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/shadshiny)](https://CRAN.R-project.org/package=shadshiny)
 [![R-CMD-check](https://github.com/orijitghosh/shadshiny/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/orijitghosh/shadshiny/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/orijitghosh/shadshiny/graph/badge.svg)](https://app.codecov.io/gh/orijitghosh/shadshiny)
 [![pkgdown](https://github.com/orijitghosh/shadshiny/actions/workflows/pkgdown.yaml/badge.svg)](https://orijitghosh.github.io/shadshiny/)
@@ -76,6 +78,14 @@ help page and article that documents them says so:
 - live integrations with external chat stream providers.
 
 ## Installation
+
+Install the released version from CRAN:
+
+```r
+install.packages("shadshiny")
+```
+
+Or the development version from GitHub:
 
 ```r
 # install.packages("pak")
