@@ -65,8 +65,8 @@ shad_fmt_number(digits = 2, prefix = "$")
 #>         suffix))
 #>     .cell_num(disp, num)
 #> }
-#> <bytecode: 0x557ab230d8a8>
-#> <environment: 0x557ab293d8c8>
+#> <bytecode: 0x5581ab076e08>
+#> <environment: 0x5581aa5f9b08>
 #> attr(,"class")
 #> [1] "shad_fmt"
 shad_fmt_percent(digits = 1)
@@ -77,8 +77,8 @@ shad_fmt_percent(digits = 1)
 #>         num, format = "f", digits = digits), "%"))
 #>     .cell_num(disp, num)
 #> }
-#> <bytecode: 0x557ab2ef63e8>
-#> <environment: 0x557ab2ef5770>
+#> <bytecode: 0x5581aa5c9010>
+#> <environment: 0x5581aa5c9cc0>
 #> attr(,"class")
 #> [1] "shad_fmt"
 shad_fmt_date("%b %d, %Y")
@@ -90,8 +90,8 @@ shad_fmt_date("%b %d, %Y")
 #>     disp <- ifelse(is.na(d), NA_character_, format(d, format))
 #>     .cell_num(disp, as.numeric(d))
 #> }
-#> <bytecode: 0x557ab0667a30>
-#> <environment: 0x557ab0666c30>
+#> <bytecode: 0x5581aa59ac48>
+#> <environment: 0x5581aa597c18>
 #> attr(,"class")
 #> [1] "shad_fmt"
 shad_fmt_badge(c(active = "default", failed = "destructive"))
@@ -108,8 +108,8 @@ shad_fmt_badge(c(active = "default", failed = "destructive"))
 #>         list(html = html, text = v, sort = v)
 #>     })
 #> }
-#> <bytecode: 0x557ab4172660>
-#> <environment: 0x557ab41743f8>
+#> <bytecode: 0x5581aa567a48>
+#> <environment: 0x5581aa563d20>
 #> attr(,"class")
 #> [1] "shad_fmt"
 ```

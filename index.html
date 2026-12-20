@@ -87,61 +87,24 @@
 </div>
 <!-- badges: start -->
 
-<p><strong>shadshiny</strong> brings the <a href="https://ui.shadcn.com" class="external-link">shadcn/ui</a> design system to <a href="https://shiny.posit.co" class="external-link">Shiny</a>. It is a broad, experimental reimplementation: 73 accessible, themeable components rebuilt in framework-free CSS and vanilla JavaScript, then wrapped as ordinary R functions with native Shiny input bindings.</p>
-<ul>
-<li>
-<strong>No build step, no npm, no React.</strong> Components are plain <code>htmltools</code> tags backed by a single bundled asset dependency.</li>
-<li>
-<strong>Native Shiny inputs.</strong> Read values with <code>input$id</code>; drive them from the server with <code>update_shad_*()</code>. Modules, <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">renderUI()</a></code> and bookmarking all work.</li>
-<li>
-<strong>Layout primitives.</strong> <code><a href="reference/shad_container.html">shad_container()</a></code>, <code><a href="reference/shad_stack.html">shad_stack()</a></code> and <code><a href="reference/shad_grid.html">shad_grid()</a></code> cover page layout on the token spacing scale, and <code><a href="reference/shad_page_sidebar.html">shad_page_sidebar()</a></code> / <code><a href="reference/shad_page_navbar.html">shad_page_navbar()</a></code> assemble a whole app shell in one call.</li>
-<li>
-<strong>Full data table.</strong> <code><a href="reference/shad_data_table.html">shad_data_table()</a></code> does multi-column sort, global and per-column filtering, paging, and selection that survives paging, all client-side and themed, with no <code>DT</code>. The experimental <code><a href="reference/shad_data_table_server.html">shad_data_table_server()</a></code> adds lazy server-backed paging.</li>
-<li>
-<strong>Dashboards &amp; charts.</strong> <code><a href="reference/shad_value_box.html">shad_value_box()</a></code> and <code><a href="reference/shad_chart_container.html">shad_chart_container()</a></code> for the shell; <code><a href="reference/shad_sparkline.html">shad_sparkline()</a></code> and <code><a href="reference/shad_mini_donut.html">shad_mini_donut()</a></code> draw inline SVG that follows the theme in CSS with no re-render; <code><a href="reference/shad_theme_ggplot2.html">shad_theme_ggplot2()</a></code> / <code><a href="reference/shad_theme_plotly.html">shad_theme_plotly()</a></code> / <code><a href="reference/shad_theme_echarts4r.html">shad_theme_echarts4r()</a></code> restyle plots onto the live theme.</li>
-<li>
-<strong>Server-side validation.</strong> <code><a href="reference/shad_validator.html">shad_validator()</a></code> plus a rule set drive <code>aria-invalid</code> and inline, shadcn-styled field messages.</li>
-<li>
-<strong>Streaming chat.</strong> <code><a href="reference/shad_chat_ui.html">shad_chat_ui()</a></code> / <code><a href="reference/shad_chat_server.html">shad_chat_server()</a></code> render a stick-to-bottom transcript from any token source, so an <code>ellmer</code> stream drops straight in. Live provider integrations like that are experimental.</li>
-<li>
-<strong>Structured AI workbench (experimental).</strong> <code><a href="reference/shad_chat_workbench_ui.html">shad_chat_workbench_ui()</a></code> / <code><a href="reference/shad_chat_workbench_server.html">shad_chat_workbench_server()</a></code> render provider-owned public text, source, tool, attachment, and status events without an AI SDK or network call.</li>
-<li>
-<strong>Coexists with Bootstrap 5 / bslib.</strong> Dark mode keys off the same signals <code><a href="https://rstudio.github.io/bslib/reference/input_dark_mode.html" class="external-link">bslib::input_dark_mode()</a></code> uses, so theme sync needs no glue.</li>
-<li>
-<strong>OKLCH token theming.</strong> Twelve presets out of the box, switchable at runtime, plus custom palettes via <code><a href="reference/shad_theme.html">shad_theme()</a></code> and the shadcn theme registry.</li>
-</ul>
-<blockquote>
-<p>shadshiny is an independent reimplementation. It ships no shadcn/ui or Radix source, only visually-compatible CSS/JS written for this package. See <a href="#attribution">Attribution</a>.</p>
-</blockquote>
-<div class="section level2">
-<h2 id="api-stability">API stability<a class="anchor" aria-label="anchor" href="#api-stability"></a>
-</h2>
-<p>The package remains experimental as a whole while its release-facing core is being stabilized across R versions and platforms. The stable core boundary for the current development line is the documented page, layout, input, overlay, theme, client-side data-table, validation, chat, and <code>update_shad_*()</code> APIs, including their tested Shiny value and lifecycle contracts, apart from the experimental functions below.</p>
-<p>These remain experimental and may change before a stable 1.0 release; each help page and article that documents them says so:</p>
-<ul>
-<li>importing themes from an external shadcn/tweakcn registry schema, <code><a href="reference/shad_theme_from_registry.html">shad_theme_from_registry()</a></code>;</li>
-<li>the optional chart adapters, whose behavior also depends on third-party packages: <code><a href="reference/shad_theme_ggplot2.html">shad_theme_ggplot2()</a></code>, <code><a href="reference/shad_theme_ggplot2.html">shad_scale_color_shad()</a></code>, <code><a href="reference/shad_theme_ggplot2.html">shad_scale_fill_shad()</a></code>, <code><a href="reference/shad_theme_plotly.html">shad_theme_plotly()</a></code>, and <code><a href="reference/shad_theme_echarts4r.html">shad_theme_echarts4r()</a></code>;</li>
-<li>the server-backed, lazily paged data table, <code><a href="reference/shad_data_table_server.html">shad_data_table_server()</a></code>;</li>
-<li>the questionnaire workflow, <code><a href="reference/shad_questionnaire.html">shad_questionnaire()</a></code>, <code><a href="reference/shad_question.html">shad_question()</a></code>, and <code><a href="reference/update_shad_questionnaire.html">update_shad_questionnaire()</a></code>;</li>
-<li>the <code>ExtendedTask</code> button lifecycle binding, <code><a href="reference/bind_shad_task_button.html">bind_shad_task_button()</a></code>;</li>
-<li>the structured AI workbench, <code><a href="reference/shad_chat_workbench_ui.html">shad_chat_workbench_ui()</a></code> and <code><a href="reference/shad_chat_workbench_server.html">shad_chat_workbench_server()</a></code>;</li>
-<li>the field composition family, <code><a href="reference/shad_fieldset.html">shad_fieldset()</a></code>, <code><a href="reference/shad_field_group.html">shad_field_group()</a></code>, and <code><a href="reference/shad_field_separator.html">shad_field_separator()</a></code>;</li>
-<li>live integrations with external chat stream providers.</li>
-</ul>
+<p>shadshiny gives your Shiny app the look of <a href="https://ui.shadcn.com" class="external-link">shadcn/ui</a>. You write normal R code, and there is no React or npm to set up.</p>
+<p>It comes with 73 accessible, themeable components, from buttons and date pickers to dialogs, data tables and a chat window. They behave like the Shiny inputs you already use, and they work alongside bslib.</p>
+<p><strong><a href="https://orijitghosh.github.io/shadshiny/articles/components.html">Browse the components</a></strong> or <a href="https://orijitghosh.github.io/shadshiny/">read the docs</a>.</p>
+<div class="float">
+<img src="reference/figures/dashboard.png" alt="A dashboard built with shadshiny"><div class="figcaption">A dashboard built with shadshiny</div>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install the released version from CRAN:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"shadshiny"</span><span class="op">)</span></span></code></pre></div>
-<p>Or the development version from GitHub:</p>
+<p>For the development version:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"orijitghosh/shadshiny"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
+<h2 id="a-small-example">A small example<a class="anchor" aria-label="anchor" href="#a-small-example"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
@@ -150,48 +113,226 @@
 <span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/page_shad.html">page_shad</a></span><span class="op">(</span></span>
 <span>  theme_preset <span class="op">=</span> <span class="st">"violet"</span>,</span>
 <span>  <span class="fu"><a href="reference/shad_card.html">shad_card</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="reference/shad_card.html">shad_card_header</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="reference/shad_card.html">shad_card_title</a></span><span class="op">(</span><span class="st">"Create account"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="reference/shad_card.html">shad_card_description</a></span><span class="op">(</span><span class="st">"Enter your details below."</span><span class="op">)</span></span>
-<span>    <span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="reference/shad_card.html">shad_card_header</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_card.html">shad_card_title</a></span><span class="op">(</span><span class="st">"Pick a plan"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    <span class="fu"><a href="reference/shad_card.html">shad_card_content</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="reference/shad_input.html">shad_input</a></span><span class="op">(</span><span class="st">"email"</span>, label <span class="op">=</span> <span class="st">"Email"</span>, type <span class="op">=</span> <span class="st">"email"</span>,</span>
-<span>                 placeholder <span class="op">=</span> <span class="st">"you@example.com"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="reference/shad_select.html">shad_select</a></span><span class="op">(</span><span class="st">"plan"</span>, label <span class="op">=</span> <span class="st">"Plan"</span>,</span>
-<span>                  choices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Free <span class="op">=</span> <span class="st">"free"</span>, Pro <span class="op">=</span> <span class="st">"pro"</span>, Team <span class="op">=</span> <span class="st">"team"</span><span class="op">)</span>,</span>
-<span>                  selected <span class="op">=</span> <span class="st">"pro"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="reference/shad_checkbox.html">shad_checkbox</a></span><span class="op">(</span><span class="st">"tos"</span>, label <span class="op">=</span> <span class="st">"I accept the terms"</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="reference/shad_select.html">shad_select</a></span><span class="op">(</span><span class="st">"plan"</span>, label <span class="op">=</span> <span class="st">"Plan"</span>, selected <span class="op">=</span> <span class="st">"pro"</span>,</span>
+<span>                  choices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Free <span class="op">=</span> <span class="st">"free"</span>, Pro <span class="op">=</span> <span class="st">"pro"</span>, Team <span class="op">=</span> <span class="st">"team"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      <span class="fu"><a href="reference/shad_switch.html">shad_switch</a></span><span class="op">(</span><span class="st">"dark"</span>, label <span class="op">=</span> <span class="st">"Dark mode"</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="reference/shad_card.html">shad_card_footer</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="reference/shad_button.html">shad_button</a></span><span class="op">(</span>inputId <span class="op">=</span> <span class="st">"submit"</span>, <span class="st">"Sign up"</span>, variant <span class="op">=</span> <span class="st">"default"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/textOutput.html" class="external-link">verbatimTextOutput</a></span><span class="op">(</span><span class="st">"out"</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="reference/shad_card.html">shad_card_footer</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_button.html">shad_button</a></span><span class="op">(</span><span class="st">"Save"</span>, inputId <span class="op">=</span> <span class="st">"save"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">output</span><span class="op">$</span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderPrint</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>email <span class="op">=</span> <span class="va">input</span><span class="op">$</span><span class="va">email</span>, plan <span class="op">=</span> <span class="va">input</span><span class="op">$</span><span class="va">plan</span>, tos <span class="op">=</span> <span class="va">input</span><span class="op">$</span><span class="va">tos</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">submit</span>, <span class="op">{</span></span>
-<span>    <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">tos</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>      <span class="fu"><a href="reference/shad_toast.html">shad_toast_error</a></span><span class="op">(</span><span class="st">"Please accept the terms."</span><span class="op">)</span></span>
-<span>    <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
-<span>      <span class="fu"><a href="reference/shad_toast.html">shad_toast_success</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Welcome,"</span>, <span class="va">input</span><span class="op">$</span><span class="va">email</span><span class="op">)</span><span class="op">)</span></span>
-<span>    <span class="op">}</span></span>
-<span>  <span class="op">}</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">dark</span>, <span class="fu"><a href="reference/update_shad_theme.html">update_shad_theme</a></span><span class="op">(</span>dark <span class="op">=</span> <span class="va">input</span><span class="op">$</span><span class="va">dark</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">save</span>, <span class="fu"><a href="reference/shad_toast.html">shad_toast_success</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Saved:"</span>, <span class="va">input</span><span class="op">$</span><span class="va">plan</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
-<p>Run the flagship demo, which covers every component:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/shad_run_example.html">shad_run_example</a></span><span class="op">(</span><span class="st">"kitchen-sink"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="components">Components<a class="anchor" aria-label="anchor" href="#components"></a>
+<h2 id="whats-included">What’s included<a class="anchor" aria-label="anchor" href="#whats-included"></a>
 </h2>
-<p>Names marked <code>+</code> have no shadcn/ui counterpart; they are shadshiny additions. The marker covers components only. The server-side API (<code>update_shad_*()</code>, <code>shad_&lt;name&gt;_open()</code> / <code>_close()</code>, <code><a href="reference/shad_show_dialog.html">shad_show_dialog()</a></code>, the toast functions) is Shiny plumbing that shadcn/ui has no equivalent for by construction, so it goes unmarked throughout.</p>
-<p><strong>Tier 1: display &amp; typography</strong></p>
+<div class="section level3">
+<h3 id="inputs">Inputs<a class="anchor" aria-label="anchor" href="#inputs"></a>
+</h3>
+<p>Every input works the way Shiny inputs do. You read it with <code>input$id</code>, and change it from the server with the matching <code>update_shad_*()</code> function. Modules and bookmarking work too.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># in the UI</span></span>
+<span><span class="fu"><a href="reference/shad_slider.html">shad_slider</a></span><span class="op">(</span><span class="st">"rows"</span>, label <span class="op">=</span> <span class="st">"Rows"</span>, min <span class="op">=</span> <span class="fl">10</span>, max <span class="op">=</span> <span class="fl">100</span>, value <span class="op">=</span> <span class="fl">25</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/shad_button.html">shad_button</a></span><span class="op">(</span><span class="st">"Reset"</span>, inputId <span class="op">=</span> <span class="st">"reset"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># in the server</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">reset</span>, <span class="fu"><a href="reference/update_shad.html">update_shad_slider</a></span><span class="op">(</span><span class="st">"rows"</span>, value <span class="op">=</span> <span class="fl">25</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="themes-and-dark-mode">Themes and dark mode<a class="anchor" aria-label="anchor" href="#themes-and-dark-mode"></a>
+</h3>
+<p>There are 12 colour presets: slate, stone, zinc, mauve, olive, mist, taupe, blue, green, rose, violet and orange. Choose one when you build the page:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/page_shad.html">page_shad</a></span><span class="op">(</span>theme_preset <span class="op">=</span> <span class="st">"green"</span><span class="op">)</span></span></code></pre></div>
+<p>You can also switch while the app is running:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/update_shad_theme.html">update_shad_theme</a></span><span class="op">(</span>preset <span class="op">=</span> <span class="st">"violet"</span>, dark <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>If none of them fit, make your own with <code><a href="reference/shad_theme.html">shad_theme()</a></code>. Dark mode also follows <code><a href="https://rstudio.github.io/bslib/reference/input_dark_mode.html" class="external-link">bslib::input_dark_mode()</a></code> if you already use it.</p>
+</div>
+<div class="section level3">
+<h3 id="data-tables">Data tables<a class="anchor" aria-label="anchor" href="#data-tables"></a>
+</h3>
+<p>Tables can be sorted, filtered and paged in the browser, and your app can see which rows are selected.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># in the UI</span></span>
+<span><span class="fu"><a href="reference/shad_data_table.html">shad_data_table</a></span><span class="op">(</span><span class="st">"flowers"</span>, <span class="va">iris</span>, selection <span class="op">=</span> <span class="st">"multiple"</span>, filter <span class="op">=</span> <span class="st">"global"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/textOutput.html" class="external-link">verbatimTextOutput</a></span><span class="op">(</span><span class="st">"picked"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># in the server</span></span>
+<span><span class="va">output</span><span class="op">$</span><span class="va">picked</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderPrint</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">flowers</span><span class="op">$</span><span class="va">selected</span><span class="op">)</span></span></code></pre></div>
+<p>If your data is too big to send to the browser, <code><a href="reference/shad_data_table_server.html">shad_data_table_server()</a></code> loads one page at a time (experimental).</p>
+</div>
+<div class="section level3">
+<h3 id="forms">Forms<a class="anchor" aria-label="anchor" href="#forms"></a>
+</h3>
+<p>Add rules to your inputs, and error messages show up under each field. The submit button stays disabled until everything is valid.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># in the UI</span></span>
+<span><span class="fu"><a href="reference/shad_input.html">shad_input</a></span><span class="op">(</span><span class="st">"email"</span>, label <span class="op">=</span> <span class="st">"Email"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/shad_button.html">shad_button</a></span><span class="op">(</span><span class="st">"Join"</span>, inputId <span class="op">=</span> <span class="st">"join"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># in the server</span></span>
+<span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/shad_validator.html">shad_validator</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">v</span><span class="op">$</span><span class="fu">add_rule</span><span class="op">(</span><span class="st">"email"</span>, <span class="fu"><a href="reference/shad_rules.html">shad_rule_required</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">v</span><span class="op">$</span><span class="fu">add_rule</span><span class="op">(</span><span class="st">"email"</span>, <span class="fu"><a href="reference/shad_rules.html">shad_rule_email</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">v</span><span class="op">$</span><span class="fu">bind_submit</span><span class="op">(</span><span class="st">"join"</span><span class="op">)</span></span>
+<span><span class="va">v</span><span class="op">$</span><span class="fu">enable</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="dashboards">Dashboards<a class="anchor" aria-label="anchor" href="#dashboards"></a>
+</h3>
+<p>Value boxes and small charts follow your theme, including dark mode.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># in the UI</span></span>
+<span><span class="fu"><a href="reference/shad_grid.html">shad_grid</a></span><span class="op">(</span></span>
+<span>  min_width <span class="op">=</span> <span class="st">"14rem"</span>,</span>
+<span>  <span class="fu"><a href="reference/shad_value_box.html">shad_value_box</a></span><span class="op">(</span><span class="st">"1,204"</span>, <span class="st">"Sessions"</span>, delta <span class="op">=</span> <span class="st">"+8%"</span>,</span>
+<span>                 sparkline <span class="op">=</span> <span class="fu"><a href="reference/shad_sparkline.html">shad_sparkline</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">5</span>, <span class="fl">9</span>, <span class="fl">12</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="reference/shad_value_box.html">shad_value_box</a></span><span class="op">(</span><span class="st">"32"</span>, <span class="st">"Open tickets"</span>, delta <span class="op">=</span> <span class="st">"-3%"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>There are also matching themes for ggplot2, plotly and echarts4r plots (experimental).</p>
+</div>
+<div class="section level3">
+<h3 id="page-layouts">Page layouts<a class="anchor" aria-label="anchor" href="#page-layouts"></a>
+</h3>
+<p><code><a href="reference/shad_page_sidebar.html">shad_page_sidebar()</a></code> and <code><a href="reference/shad_page_navbar.html">shad_page_navbar()</a></code> set up a whole page for you. To see which item is selected, use <code>input$sidebar$active</code> or <code>input$navbar</code>.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/shad_page_sidebar.html">shad_page_sidebar</a></span><span class="op">(</span></span>
+<span>  title <span class="op">=</span> <span class="st">"My app"</span>,</span>
+<span>  sidebar <span class="op">=</span> <span class="fu"><a href="reference/shad_sidebar_layout.html">shad_sidebar</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="reference/shad_sidebar_layout.html">shad_sidebar_item</a></span><span class="op">(</span><span class="st">"home"</span>, <span class="st">"Home"</span>, active <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="reference/shad_sidebar_layout.html">shad_sidebar_item</a></span><span class="op">(</span><span class="st">"reports"</span>, <span class="st">"Reports"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="st">"Page content goes here"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="dialogs-and-messages">Dialogs and messages<a class="anchor" aria-label="anchor" href="#dialogs-and-messages"></a>
+</h3>
+<p>You can open a dialog or show a message from the server at any time.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># in the UI</span></span>
+<span><span class="fu"><a href="reference/shad_button.html">shad_button</a></span><span class="op">(</span><span class="st">"Delete project"</span>, inputId <span class="op">=</span> <span class="st">"delete"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># in the server</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">delete</span>, <span class="op">{</span></span>
+<span>  <span class="fu"><a href="reference/shad_show_dialog.html">shad_show_dialog</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_dialog.html">shad_dialog</a></span><span class="op">(</span></span>
+<span>    <span class="st">"confirm"</span>,</span>
+<span>    title <span class="op">=</span> <span class="st">"Delete this project?"</span>,</span>
+<span>    description <span class="op">=</span> <span class="st">"You can't undo this."</span>,</span>
+<span>    footer <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="reference/shad_dialog.html">shad_dialog_close_button</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>      <span class="fu"><a href="reference/shad_button.html">shad_button</a></span><span class="op">(</span><span class="st">"Delete"</span>, inputId <span class="op">=</span> <span class="st">"confirm_delete"</span>, variant <span class="op">=</span> <span class="st">"destructive"</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">confirm_delete</span>, <span class="fu"><a href="reference/shad_toast.html">shad_toast_success</a></span><span class="op">(</span><span class="st">"Project deleted"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="chat">Chat<a class="anchor" aria-label="anchor" href="#chat"></a>
+</h3>
+<p><code><a href="reference/shad_chat_ui.html">shad_chat_ui()</a></code> and <code><a href="reference/shad_chat_server.html">shad_chat_server()</a></code> give you a chat window. You write the function that replies:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># in the UI</span></span>
+<span><span class="fu"><a href="reference/shad_chat_ui.html">shad_chat_ui</a></span><span class="op">(</span><span class="st">"chat"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># in the server</span></span>
+<span><span class="fu"><a href="reference/shad_chat_server.html">shad_chat_server</a></span><span class="op">(</span><span class="st">"chat"</span>, handler <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">user_text</span>, <span class="va">history</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"You said:"</span>, <span class="va">user_text</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
+<p>To talk to a real model, return a stream from a package like <code>ellmer</code> instead (experimental).</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="example-apps">Example apps<a class="anchor" aria-label="anchor" href="#example-apps"></a>
+</h2>
+<p>Run any of these with <code><a href="reference/shad_run_example.html">shad_run_example()</a></code>, for example <code>shad_run_example("02-analytics-dashboard")</code>.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>App</th>
+<th>What it shows</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>kitchen-sink</code></td>
+<td>Every component in one place</td>
+</tr>
+<tr>
+<td><code>01-auth-onboarding</code></td>
+<td>Sign in, a setup wizard and a one-time code</td>
+</tr>
+<tr>
+<td><code>02-analytics-dashboard</code></td>
+<td>An admin dashboard with charts and a team list</td>
+</tr>
+<tr>
+<td><code>03-support-chat</code></td>
+<td>A support inbox with conversations and attachments</td>
+</tr>
+<tr>
+<td><code>04-storefront</code></td>
+<td>A product page with a cart and reviews</td>
+</tr>
+<tr>
+<td><code>05-settings-profile</code></td>
+<td>Profile, notification and appearance settings</td>
+</tr>
+<tr>
+<td><code>06-docs-reader</code></td>
+<td>A documentation site with search</td>
+</tr>
+<tr>
+<td><code>07-data-explorer</code></td>
+<td>A data table with summary boxes and plots</td>
+</tr>
+<tr>
+<td><code>08-llm-chat</code></td>
+<td>A streaming chat, ready to connect to a language model (experimental)</td>
+</tr>
+<tr>
+<td><code>09-app-shell</code></td>
+<td>A full page layout with a sidebar and a command palette</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
+<h2 id="guides">Guides<a class="anchor" aria-label="anchor" href="#guides"></a>
+</h2>
+<ul>
+<li><a href="https://orijitghosh.github.io/shadshiny/articles/shadshiny.html">Get started</a></li>
+<li>
+<a href="https://orijitghosh.github.io/shadshiny/articles/theming.html">Theming</a>: colour presets, dark mode and your own palette</li>
+<li>
+<a href="https://orijitghosh.github.io/shadshiny/articles/layout.html">Layout</a>: page shells, sidebars and grids</li>
+<li>
+<a href="https://orijitghosh.github.io/shadshiny/articles/forms.html">Forms</a>: inputs and validation</li>
+<li>
+<a href="https://orijitghosh.github.io/shadshiny/articles/data-tables.html">Data tables</a>: sorting, filtering, paging and row selection</li>
+<li>
+<a href="https://orijitghosh.github.io/shadshiny/articles/charts.html">Dashboards and charts</a>: value boxes, sparklines and plots that match your theme</li>
+<li><a href="https://orijitghosh.github.io/shadshiny/articles/overlays-and-server.html">Dialogs and other overlays</a></li>
+<li>
+<a href="https://orijitghosh.github.io/shadshiny/articles/chat.html">Chat</a>: a streaming chat window, which you can connect to <code>ellmer</code> (experimental)</li>
+<li>
+<a href="https://orijitghosh.github.io/shadshiny/articles/migrating-inputs.html">Moving from base Shiny</a>: which shadshiny function replaces which Shiny one</li>
+</ul>
+<details><summary>
+Full component list
+</summary><p>A <code>+</code> marks a component that shadcn/ui doesn’t have.</p>
+<p><strong>Display &amp; typography</strong></p>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -242,7 +383,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Tier 2: form inputs</strong></p>
+<p><strong>Form inputs</strong></p>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -301,7 +442,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Tier 3: overlays</strong></p>
+<p><strong>Overlays</strong></p>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -336,7 +477,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Tier 3: navigation &amp; structure</strong></p>
+<p><strong>Navigation &amp; structure</strong></p>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -458,370 +599,42 @@
 <td></td>
 </tr>
 </tbody>
-</table>
-<p>Every stateful component is namespaced-module safe and has a matching <code>update_shad_*()</code> server helper where it holds a value. Overlays add <code>shad_&lt;name&gt;_open()</code> / <code>shad_&lt;name&gt;_close()</code>. Inputs that take an initial value seed it from <code><a href="https://rdrr.io/pkg/shiny/man/restoreInput.html" class="external-link">shiny::restoreInput()</a></code>, so <code><a href="https://rdrr.io/pkg/shiny/man/enableBookmarking.html" class="external-link">enableBookmarking()</a></code> restores them on reload.</p>
+</table></details>
 </div>
 <div class="section level2">
-<h2 id="data-tables">Data tables<a class="anchor" aria-label="anchor" href="#data-tables"></a>
+<h2 id="api-stability">API stability<a class="anchor" aria-label="anchor" href="#api-stability"></a>
 </h2>
-<p><code><a href="reference/shad_data_table.html">shad_data_table()</a></code> is an <strong>input</strong>, not an output. It serialises the frame once and does everything else in the browser, so interaction never round-trips to R unless you ask for it.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/page_shad.html">page_shad</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="reference/shad_data_table.html">shad_data_table</a></span><span class="op">(</span></span>
-<span>    <span class="st">"tbl"</span>, <span class="va">sales</span>,</span>
-<span>    columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      amount <span class="op">=</span> <span class="fu"><a href="reference/shad_col.html">shad_col</a></span><span class="op">(</span><span class="st">"Amount"</span>, format <span class="op">=</span> <span class="fu"><a href="reference/shad_fmt.html">shad_fmt_number</a></span><span class="op">(</span><span class="fl">2</span>, prefix <span class="op">=</span> <span class="st">"$"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      status <span class="op">=</span> <span class="fu"><a href="reference/shad_col.html">shad_col</a></span><span class="op">(</span><span class="st">"Status"</span>, format <span class="op">=</span> <span class="fu"><a href="reference/shad_fmt.html">shad_fmt_badge</a></span><span class="op">(</span></span>
-<span>        <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>paid <span class="op">=</span> <span class="st">"default"</span>, refunded <span class="op">=</span> <span class="st">"destructive"</span><span class="op">)</span></span>
-<span>      <span class="op">)</span><span class="op">)</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    selection <span class="op">=</span> <span class="st">"multiple"</span>, filter <span class="op">=</span> <span class="st">"both"</span>, page_size <span class="op">=</span> <span class="fl">25</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="co"># $selected, $sort, $filter, $page, $pageSize</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observe.html" class="external-link">observe</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">tbl</span><span class="op">$</span><span class="va">selected</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-<p>Formatters keep the raw value as the sort key, so a <code>$1,200.00</code> cell still sorts numerically. See <code><a href="articles/data-tables.html">vignette("data-tables")</a></code>.</p>
-<div class="section level3">
-<h3 id="server-backed-paging-experimental">Server-backed paging (experimental)<a class="anchor" aria-label="anchor" href="#server-backed-paging-experimental"></a>
-</h3>
-<p>For datasets that should not be serialized into the browser, keep the constructor empty/loading and connect it to a source function:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/page_shad.html">page_shad</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="reference/shad_data_table.html">shad_data_table</a></span><span class="op">(</span></span>
-<span>    <span class="st">"orders"</span>, data <span class="op">=</span> <span class="cn">NULL</span>, selection <span class="op">=</span> <span class="st">"multiple"</span>, filter <span class="op">=</span> <span class="st">"both"</span>,</span>
-<span>    page_size <span class="op">=</span> <span class="fl">25</span>, loading <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">server_rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  order_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"order-%03d"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fl">100L</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  customer <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Customer"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fl">100L</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  status <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"paid"</span>, <span class="st">"pending"</span>, <span class="st">"refunded"</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fl">100L</span><span class="op">)</span>,</span>
-<span>  amount <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">12.50</span>, by <span class="op">=</span> <span class="fl">7.25</span>, length.out <span class="op">=</span> <span class="fl">100L</span><span class="op">)</span>,</span>
-<span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">server_source</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">request</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">filtered</span> <span class="op">&lt;-</span> <span class="va">server_rows</span></span>
-<span>  <span class="va">global</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="va">request</span><span class="op">$</span><span class="va">filter</span><span class="op">$</span><span class="va">global</span><span class="op">)</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nzchar</a></span><span class="op">(</span><span class="va">global</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">hit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/funprog.html" class="external-link">Reduce</a></span><span class="op">(</span><span class="va">`|`</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">filtered</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
-<span>      <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">global</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span>, fixed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>    <span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
-<span>    <span class="va">filtered</span> <span class="op">&lt;-</span> <span class="va">filtered</span><span class="op">[</span><span class="va">hit</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
-<span>  <span class="op">}</span></span>
-<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">column</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">request</span><span class="op">$</span><span class="va">filter</span><span class="op">$</span><span class="va">columns</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">needle</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="va">request</span><span class="op">$</span><span class="va">filter</span><span class="op">$</span><span class="va">columns</span><span class="op">[[</span><span class="va">column</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span>    <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nzchar</a></span><span class="op">(</span><span class="va">needle</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="va">column</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">filtered</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>      <span class="va">keep</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">needle</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">filtered</span><span class="op">[[</span><span class="va">column</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, fixed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>      <span class="va">filtered</span> <span class="op">&lt;-</span> <span class="va">filtered</span><span class="op">[</span><span class="va">keep</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
-<span>    <span class="op">}</span></span>
-<span>  <span class="op">}</span></span>
-<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">spec</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">request</span><span class="op">$</span><span class="va">sort</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">filtered</span> <span class="op">&lt;-</span> <span class="va">filtered</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span></span>
-<span>      <span class="va">filtered</span><span class="op">[[</span><span class="va">spec</span><span class="op">$</span><span class="va">column</span><span class="op">]</span><span class="op">]</span>,</span>
-<span>      decreasing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">spec</span><span class="op">$</span><span class="va">direction</span>, <span class="st">"desc"</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"radix"</span></span>
-<span>    <span class="op">)</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
-<span>  <span class="op">}</span></span>
-<span>  <span class="va">total</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">server_rows</span><span class="op">)</span></span>
-<span>  <span class="va">filtered_total</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">filtered</span><span class="op">)</span></span>
-<span>  <span class="va">first</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">request</span><span class="op">$</span><span class="va">page</span> <span class="op">-</span> <span class="fl">1L</span><span class="op">)</span> <span class="op">*</span> <span class="va">request</span><span class="op">$</span><span class="va">page_size</span> <span class="op">+</span> <span class="fl">1L</span></span>
-<span>  <span class="va">page</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">first</span> <span class="op">&lt;=</span> <span class="va">filtered_total</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">filtered</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq.int</a></span><span class="op">(</span><span class="va">first</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">first</span> <span class="op">+</span> <span class="va">request</span><span class="op">$</span><span class="va">page_size</span> <span class="op">-</span> <span class="fl">1L</span>, <span class="va">filtered_total</span><span class="op">)</span><span class="op">)</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
-<span>  <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
-<span>    <span class="va">filtered</span><span class="op">[</span><span class="fl">0</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
-<span>  <span class="op">}</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">page</span>, total_rows <span class="op">=</span> <span class="va">total</span>, filtered_rows <span class="op">=</span> <span class="va">filtered_total</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="reference/shad_data_table_server.html">shad_data_table_server</a></span><span class="op">(</span></span>
-<span>    <span class="st">"orders"</span>,</span>
-<span>    source <span class="op">=</span> <span class="va">server_source</span>,</span>
-<span>    columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      order_id <span class="op">=</span> <span class="fu"><a href="reference/shad_col.html">shad_col</a></span><span class="op">(</span><span class="st">"Order"</span><span class="op">)</span>,</span>
-<span>      amount <span class="op">=</span> <span class="fu"><a href="reference/shad_col.html">shad_col</a></span><span class="op">(</span><span class="st">"Amount"</span>, format <span class="op">=</span> <span class="fu"><a href="reference/shad_fmt.html">shad_fmt_number</a></span><span class="op">(</span><span class="fl">2</span>, prefix <span class="op">=</span> <span class="st">"$"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      status <span class="op">=</span> <span class="fu"><a href="reference/shad_col.html">shad_col</a></span><span class="op">(</span><span class="st">"Status"</span>, format <span class="op">=</span> <span class="fu"><a href="reference/shad_fmt.html">shad_fmt_badge</a></span><span class="op">(</span></span>
-<span>        <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>paid <span class="op">=</span> <span class="st">"default"</span>, pending <span class="op">=</span> <span class="st">"secondary"</span>, refunded <span class="op">=</span> <span class="st">"destructive"</span><span class="op">)</span></span>
-<span>      <span class="op">)</span><span class="op">)</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    row_key <span class="op">=</span> <span class="st">"order_id"</span>,</span>
-<span>    session <span class="op">=</span> <span class="va">session</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-<p>For a database source, keep the same response shape, allowlist sort columns before composing SQL, and bind every user value. For example, the query layer can use <code>DBI::dbGetQuery(conn, sql, params = list(global, page_size, offset))</code>; do not paste request filters or sort names directly into SQL.</p>
-<p><code><a href="https://rdrr.io/r/base/source.html" class="external-link">source()</a></code> receives validated 1-based paging, multi-sort, global filtering, and named column filters. It must return no more than the requested page and the two total counts. The helper reuses <code><a href="reference/shad_col.html">shad_col()</a></code> formatting, ignores stale responses, and shows a fixed safe error with retry if the source fails. Provide a unique, non-missing <code>row_key</code> for selections that survive paging; the helper does not provide database adapters, editing, grouping, pivoting, aggregation, downloads, or spreadsheet behavior. See <code><a href="articles/data-tables.html">vignette("data-tables")</a></code> for the full contract.</p>
-</div>
+<p>shadshiny is still experimental. Most of it is settling down, but the parts below are more likely to change before version 1.0.</p>
+<details><summary>
+What may still change
+</summary><ul>
+<li>Importing themes: <code><a href="reference/shad_theme_from_registry.html">shad_theme_from_registry()</a></code>
+</li>
+<li>Chart themes: <code><a href="reference/shad_theme_ggplot2.html">shad_theme_ggplot2()</a></code>, <code><a href="reference/shad_theme_ggplot2.html">shad_scale_color_shad()</a></code>, <code><a href="reference/shad_theme_ggplot2.html">shad_scale_fill_shad()</a></code>, <code><a href="reference/shad_theme_plotly.html">shad_theme_plotly()</a></code>, <code><a href="reference/shad_theme_echarts4r.html">shad_theme_echarts4r()</a></code>
+</li>
+<li>Server-side data tables: <code><a href="reference/shad_data_table_server.html">shad_data_table_server()</a></code>
+</li>
+<li>Questionnaires: <code><a href="reference/shad_questionnaire.html">shad_questionnaire()</a></code>, <code><a href="reference/shad_question.html">shad_question()</a></code>, <code><a href="reference/update_shad_questionnaire.html">update_shad_questionnaire()</a></code>
+</li>
+<li>Task buttons: <code><a href="reference/bind_shad_task_button.html">bind_shad_task_button()</a></code>
+</li>
+<li>The AI workbench: <code><a href="reference/shad_chat_workbench_ui.html">shad_chat_workbench_ui()</a></code>, <code><a href="reference/shad_chat_workbench_server.html">shad_chat_workbench_server()</a></code>
+</li>
+<li>Field groups: <code><a href="reference/shad_fieldset.html">shad_fieldset()</a></code>, <code><a href="reference/shad_field_group.html">shad_field_group()</a></code>, <code><a href="reference/shad_field_separator.html">shad_field_separator()</a></code>
+</li>
+<li>Chat: live integrations with external chat stream providers</li>
+</ul></details>
 </div>
 <div class="section level2">
-<h2 id="questionnaire-workflows-experimental">Questionnaire workflows (experimental)<a class="anchor" aria-label="anchor" href="#questionnaire-workflows-experimental"></a>
+<h2 id="feedback">Feedback<a class="anchor" aria-label="anchor" href="#feedback"></a>
 </h2>
-<p><code><a href="reference/shad_questionnaire.html">shad_questionnaire()</a></code> sequences native fieldsets for single-choice, multiple-choice, and text questions. It reports one bookmarkable value with <code>active</code>, named <code>answers</code>, explicit <code>skipped</code> question names, and <code>complete</code>. All questions remain mounted; inactive or conditionally hidden questions are <code>hidden</code> and <code>inert</code>, so preserved answers do not enter the keyboard order.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/page_shad.html">page_shad</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="reference/shad_questionnaire.html">shad_questionnaire</a></span><span class="op">(</span></span>
-<span>    <span class="st">"onboarding"</span>,</span>
-<span>    <span class="fu"><a href="reference/shad_question.html">shad_question</a></span><span class="op">(</span></span>
-<span>      <span class="st">"direction"</span>, <span class="st">"What should be built?"</span>,</span>
-<span>      choices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>data <span class="op">=</span> <span class="st">"Server table"</span>, rtl <span class="op">=</span> <span class="st">"RTL"</span><span class="op">)</span>,</span>
-<span>      shortcuts <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>data <span class="op">=</span> <span class="st">"1"</span>, rtl <span class="op">=</span> <span class="st">"2"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="reference/shad_question.html">shad_question</a></span><span class="op">(</span></span>
-<span>      <span class="st">"details"</span>, <span class="st">"Describe the table"</span>, type <span class="op">=</span> <span class="st">"text"</span>,</span>
-<span>      show_if <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>direction <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>Use named equality data for <code>show_if</code>; the browser evaluates no application code. <code><a href="reference/update_shad_questionnaire.html">update_shad_questionnaire()</a></code> patches active state, answers, or named errors, and <code>reset = TRUE</code> clears the workflow. The generic binding is module-safe and uses <code><a href="https://rdrr.io/pkg/shiny/man/restoreInput.html" class="external-link">shiny::restoreInput()</a></code> for bookmark restoration. See <code><a href="articles/questionnaire.html">vignette("questionnaire")</a></code> for validation, branching, modules, and the full state contract.</p>
+<p>Found a bug, or missing a component? Please <a href="https://github.com/orijitghosh/shadshiny/issues" class="external-link">open an issue</a>.</p>
 </div>
 <div class="section level2">
-<h2 id="field-composition">Field composition<a class="anchor" aria-label="anchor" href="#field-composition"></a>
+<h2 id="credits">Credits<a class="anchor" aria-label="anchor" href="#credits"></a>
 </h2>
-<p>Use native fieldsets for related controls, keeping <code><a href="reference/shad_form_field.html">shad_form_field()</a></code> as the single-control wrapper. <code><a href="reference/shad_field_group.html">shad_field_group()</a></code> supports vertical, horizontal, and container-responsive layouts; the responsive form switches to two logical columns at a 36rem container width and mirrors correctly in RTL.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/shad_fieldset.html">shad_fieldset</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Payment"</span>,</span>
-<span>  description <span class="op">=</span> <span class="st">"Use the billing address associated with this card."</span>,</span>
-<span>  <span class="fu"><a href="reference/shad_field_group.html">shad_field_group</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="reference/shad_form_field.html">shad_form_field</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_input.html">shad_input</a></span><span class="op">(</span><span class="st">"card_number"</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"Card number"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="reference/shad_form_field.html">shad_form_field</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_input.html">shad_input</a></span><span class="op">(</span><span class="st">"card_name"</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"Name on card"</span><span class="op">)</span>,</span>
-<span>    orientation <span class="op">=</span> <span class="st">"responsive"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/shad_fieldset.html">shad_fieldset</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Settings"</span>,</span>
-<span>  variant <span class="op">=</span> <span class="st">"label"</span>,</span>
-<span>  <span class="fu"><a href="reference/shad_field_group.html">shad_field_group</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="reference/shad_form_field.html">shad_form_field</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_switch.html">shad_switch</a></span><span class="op">(</span><span class="st">"notifications"</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"Notifications"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="reference/shad_field_separator.html">shad_field_separator</a></span><span class="op">(</span><span class="st">"Optional"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="reference/shad_form_field.html">shad_form_field</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_input.html">shad_input</a></span><span class="op">(</span><span class="st">"timezone"</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"Time zone"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>The native <code>fieldset</code>/<code>legend</code> relationship remains available to assistive technology, while field descriptions and validator errors retain their existing <code>aria-describedby</code> and <code>aria-invalid</code> behavior. The constructors forward ordinary HTML attributes, so a choice-card or radio group can be placed inside the same composition primitives.</p>
-</div>
-<div class="section level2">
-<h2 id="page-shells-and-layout">Page shells and layout<a class="anchor" aria-label="anchor" href="#page-shells-and-layout"></a>
-</h2>
-<div class="section level3">
-<h3 id="directionality">Directionality<a class="anchor" aria-label="anchor" href="#directionality"></a>
-</h3>
-<p>Set the page direction with ordinary HTML attributes passed through <code>page_shad(...)</code>; this preserves the existing function signature:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/page_shad.html">page_shad</a></span><span class="op">(</span>dir <span class="op">=</span> <span class="st">"rtl"</span>, lang <span class="op">=</span> <span class="st">"ar"</span>, <span class="fu"><a href="reference/shad_typography.html">shad_p</a></span><span class="op">(</span><span class="st">"واجهة عربية"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>Floating panels inherit the nearest direction and language even after they are ported to <code>body</code>. For content that may mix scripts, use the browser’s automatic direction detection on the content wrapper or table root:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/shad_message.html">shad_message</a></span><span class="op">(</span><span class="va">tags</span><span class="op">$</span><span class="fu">span</span><span class="op">(</span>dir <span class="op">=</span> <span class="st">"auto"</span>, <span class="st">"שלום / English"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/shad_data_table.html">shad_data_table</a></span><span class="op">(</span><span class="st">"mixed"</span>, <span class="va">data</span>, dir <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span></span></code></pre></div>
-<p>Named physical sides such as <code>data-side = "right"</code> remain explicit placement contracts; logical spacing, borders, alignment, and start/end controls mirror with the document direction.</p>
-<p>Three primitives cover page layout, on the same spacing scale the components use internally (<code>gap = 4</code> is <code>var(--shad-space-4)</code>):</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/shad_container.html">shad_container</a></span><span class="op">(</span>size <span class="op">=</span> <span class="st">"lg"</span>,</span>
-<span>  <span class="fu"><a href="reference/shad_stack.html">shad_stack</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="reference/shad_grid.html">shad_grid</a></span><span class="op">(</span><span class="va">kpi_one</span>, <span class="va">kpi_two</span>, <span class="va">kpi_three</span>, min_width <span class="op">=</span> <span class="st">"14rem"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="reference/shad_card.html">shad_card</a></span><span class="op">(</span><span class="va">...</span><span class="op">)</span>,</span>
-<span>    gap <span class="op">=</span> <span class="fl">6</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="reference/shad_grid.html">shad_grid()</a></code> takes <code>min_width</code> for an auto-fit track list, or <code>cols</code> for an exact count, optionally per breakpoint, <code>cols = c(base = 1, md = 2, lg = 4)</code>.</p>
-<p>Two shells assemble a whole page, taking the <code><a href="reference/page_shad.html">page_shad()</a></code> theming arguments:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/shad_page_navbar.html">shad_page_navbar</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="reference/shad_tabs.html">shad_tab</a></span><span class="op">(</span><span class="st">"overview"</span>, <span class="st">"Overview"</span>, <span class="va">overview_ui</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="reference/shad_tabs.html">shad_tab</a></span><span class="op">(</span><span class="st">"reports"</span>,  <span class="st">"Reports"</span>,  <span class="va">reports_ui</span><span class="op">)</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"Acme"</span>, inputId <span class="op">=</span> <span class="st">"nav"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/shad_page_sidebar.html">shad_page_sidebar</a></span><span class="op">(</span>sidebar <span class="op">=</span> <span class="fu"><a href="reference/shad_sidebar_layout.html">shad_sidebar</a></span><span class="op">(</span><span class="va">...</span><span class="op">)</span>, title <span class="op">=</span> <span class="st">"Acme"</span>, <span class="va">body_ui</span><span class="op">)</span></span></code></pre></div>
-<p>See <code><a href="articles/layout.html">vignette("layout")</a></code>.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="dialogs-from-the-server">Dialogs from the server<a class="anchor" aria-label="anchor" href="#dialogs-from-the-server"></a>
-</h2>
-<p>Overlays can be declared in the UI with a <code>trigger</code>, or built in the server when their content depends on what just happened:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">delete</span>, <span class="op">{</span></span>
-<span>  <span class="fu"><a href="reference/shad_show_dialog.html">shad_show_dialog</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_dialog.html">shad_dialog</a></span><span class="op">(</span></span>
-<span>    <span class="st">"confirm"</span>, title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Delete"</span>, <span class="va">input</span><span class="op">$</span><span class="va">project</span>, <span class="st">"?"</span><span class="op">)</span>,</span>
-<span>    description <span class="op">=</span> <span class="st">"This cannot be undone."</span>,</span>
-<span>    footer <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span><span class="fu"><a href="reference/shad_dialog.html">shad_dialog_close_button</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>                     <span class="fu"><a href="reference/shad_button.html">shad_button</a></span><span class="op">(</span>inputId <span class="op">=</span> <span class="st">"go"</span>, <span class="st">"Delete"</span>, variant <span class="op">=</span> <span class="st">"destructive"</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<p>It opens itself and, by default, removes itself once it closes. Also takes <code><a href="reference/shad_alert_dialog.html">shad_alert_dialog()</a></code>, <code><a href="reference/shad_sheet.html">shad_sheet()</a></code> and <code><a href="reference/shad_drawer.html">shad_drawer()</a></code>. See <code><a href="articles/overlays-and-server.html">vignette("overlays-and-server")</a></code>.</p>
-</div>
-<div class="section level2">
-<h2 id="k-navigation">⌘K navigation<a class="anchor" aria-label="anchor" href="#k-navigation"></a>
-</h2>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/shad_command_palette.html">shad_command_palette</a></span><span class="op">(</span><span class="st">"palette"</span>, items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Go to"</span>   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Dashboard <span class="op">=</span> <span class="st">"dashboard"</span>, Reports <span class="op">=</span> <span class="st">"reports"</span><span class="op">)</span>,</span>
-<span>  <span class="st">"Actions"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"new"</span>, label <span class="op">=</span> <span class="st">"New report"</span>, shortcut <span class="op">=</span> <span class="st">"N"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">palette_event</span>, <span class="op">{</span> <span class="va">...</span> <span class="op">}</span><span class="op">)</span>   <span class="co"># fires on every activation</span></span></code></pre></div>
-<p>Observe <code>input$palette_event</code>, not <code>input$palette</code>: Shiny drops a repeat of the same value, so picking “Reports” twice would only fire once.</p>
-</div>
-<div class="section level2">
-<h2 id="charts-that-follow-the-theme">Charts that follow the theme<a class="anchor" aria-label="anchor" href="#charts-that-follow-the-theme"></a>
-</h2>
-<p>Themes switch at runtime, which a plot rendered in R cannot see on its own. <code><a href="reference/shad_current_theme.html">shad_current_theme()</a></code> is the bridge: read it in a render block and the plot re-runs whenever the preset or dark mode changes.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">output</span><span class="op">$</span><span class="va">plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderPlot.html" class="external-link">renderPlot</a></span><span class="op">(</span><span class="op">{</span></span>
-<span>  <span class="fu"><a href="reference/shad_current_theme.html">shad_current_theme</a></span><span class="op">(</span><span class="op">)</span></span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="va">df</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">month</span>, <span class="va">revenue</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu">geom_col</span><span class="op">(</span>fill <span class="op">=</span> <span class="fu"><a href="reference/shad_chart_colors.html">shad_chart_colors</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="reference/shad_theme_ggplot2.html">shad_theme_ggplot2</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="reference/shad_chart_colors.html">shad_chart_colors()</a></code> returns the categorical ramp as hex (OKLCH converted in base R, with no new dependency). <code><a href="reference/shad_tokens.html">shad_tokens()</a></code> exposes the full token set as CSS strings.</p>
-<p>For small inline graphics, skip the plotting stack. <code><a href="reference/shad_sparkline.html">shad_sparkline()</a></code> and <code><a href="reference/shad_mini_donut.html">shad_mini_donut()</a></code> are inline SVG painted with the chart tokens, so a dark-mode toggle restyles them in CSS with no re-render and no round trip:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/shad_value_box.html">shad_value_box</a></span><span class="op">(</span><span class="st">"1,204"</span>, <span class="st">"Sessions"</span>, delta <span class="op">=</span> <span class="st">"-3.1%"</span>,</span>
-<span>               sparkline <span class="op">=</span> <span class="fu"><a href="reference/shad_sparkline.html">shad_sparkline</a></span><span class="op">(</span><span class="va">sessions</span>, type <span class="op">=</span> <span class="st">"area"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>See <code><a href="articles/charts.html">vignette("charts")</a></code>.</p>
-</div>
-<div class="section level2">
-<h2 id="validation">Validation<a class="anchor" aria-label="anchor" href="#validation"></a>
-</h2>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/shad_validator.html">shad_validator</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">v</span><span class="op">$</span><span class="fu">add_rule</span><span class="op">(</span><span class="st">"email"</span>, <span class="fu"><a href="reference/shad_rules.html">shad_rule_required</a></span><span class="op">(</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"Email"</span><span class="op">)</span></span>
-<span><span class="va">v</span><span class="op">$</span><span class="fu">add_rule</span><span class="op">(</span><span class="st">"email"</span>, <span class="fu"><a href="reference/shad_rules.html">shad_rule_email</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">v</span><span class="op">$</span><span class="fu">add_rule</span><span class="op">(</span><span class="st">"pw"</span>, <span class="fu"><a href="reference/shad_rules.html">shad_rule_min_chars</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">v</span><span class="op">$</span><span class="fu">bind_submit</span><span class="op">(</span><span class="st">"submit"</span><span class="op">)</span>   <span class="co"># disables the button until valid</span></span>
-<span><span class="va">v</span><span class="op">$</span><span class="fu">bind_summary</span><span class="op">(</span><span class="st">"errors"</span><span class="op">)</span>  <span class="co"># renders an error summary panel</span></span>
-<span><span class="va">v</span><span class="op">$</span><span class="fu">enable</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Put <code><a href="reference/shad_rules.html">shad_rule_required()</a></code> first so an empty field reports <em>Required.</em> rather than a format complaint. See <code><a href="articles/forms.html">vignette("forms")</a></code>.</p>
-</div>
-<div class="section level2">
-<h2 id="streaming-chat">Streaming chat<a class="anchor" aria-label="anchor" href="#streaming-chat"></a>
-</h2>
-<p>The handler may return a complete string, a chunk-yielding function, or a coro generator, so an <code>ellmer</code> stream drops straight in. Live provider integrations are experimental.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/shad_chat_server.html">shad_chat_server</a></span><span class="op">(</span><span class="st">"chat"</span>, handler <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">user</span>, <span class="va">history</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">chat</span><span class="op">$</span><span class="fu">stream</span><span class="op">(</span><span class="va">user</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<p>See <code><a href="articles/chat.html">vignette("chat")</a></code>.</p>
-</div>
-<div class="section level2">
-<h2 id="extendedtask-buttons-experimental">ExtendedTask buttons (experimental)<a class="anchor" aria-label="anchor" href="#extendedtask-buttons-experimental"></a>
-</h2>
-<p><code><a href="reference/bind_shad_task_button.html">bind_shad_task_button()</a></code> connects an application-owned <code><a href="https://rdrr.io/pkg/shiny/man/ExtendedTask.html" class="external-link">shiny::ExtendedTask</a></code> to an existing <code><a href="reference/shad_button.html">shad_button()</a></code>. It observes only <code>task$status()</code>: while the task is running the button shows a spinner and is disabled; after success or error it is enabled again, with optional labels. The helper never invokes the task, calls <code>task$result()</code>, creates workers, or imports an asynchronous backend.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">task</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/shiny/man/ExtendedTask.html" class="external-link">ExtendedTask</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">value</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu">expensive_work</span><span class="op">(</span><span class="va">value</span><span class="op">)</span>  <span class="co"># return a promise-compatible result</span></span>
-<span><span class="op">}</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/shad_button.html">shad_button</a></span><span class="op">(</span><span class="st">"Run"</span>, inputId <span class="op">=</span> <span class="st">"run"</span><span class="op">)</span></span>
-<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="reference/bind_shad_task_button.html">bind_shad_task_button</a></span><span class="op">(</span><span class="va">task</span>, <span class="st">"run"</span>, label_success <span class="op">=</span> <span class="st">"Complete"</span>,</span>
-<span>                        label_error <span class="op">=</span> <span class="st">"Try again"</span>, session <span class="op">=</span> <span class="va">session</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">run</span>, <span class="va">task</span><span class="op">$</span><span class="fu">invoke</span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">value</span><span class="op">)</span>, ignoreInit <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-<p>Task creation and asynchronous execution remain application concerns. For example, an application can use optional <code>mirai</code> or <code><a href="https://rstudio.github.io/promises/reference/future_promise.html" class="external-link">promises::future_promise()</a></code> backends when installed:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"mirai"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">task</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/shiny/man/ExtendedTask.html" class="external-link">ExtendedTask</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">value</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu">mirai</span><span class="fu">::</span><span class="fu"><a href="https://mirai.r-lib.org/reference/mirai.html" class="external-link">mirai</a></span><span class="op">(</span><span class="fu">expensive_work</span><span class="op">(</span><span class="va">value</span><span class="op">)</span>, value <span class="op">=</span> <span class="va">value</span><span class="op">)</span></span>
-<span>  <span class="op">}</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"promises"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"future"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">task</span> <span class="op">&lt;-</span> <span class="fu">shiny</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/shiny/man/ExtendedTask.html" class="external-link">ExtendedTask</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">value</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu">promises</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/promises/reference/future_promise.html" class="external-link">future_promise</a></span><span class="op">(</span><span class="fu">expensive_work</span><span class="op">(</span><span class="va">value</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">}</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-<p>These optional packages are not shadshiny dependencies. See <code><a href="articles/server-api.html">vignette("server-api")</a></code> for the lifecycle contract.</p>
-</div>
-<div class="section level2">
-<h2 id="theming">Theming<a class="anchor" aria-label="anchor" href="#theming"></a>
-</h2>
-<p>Colours are OKLCH <code>--shad-*</code> custom properties, so never hard-code hex. Pick a preset at page level or swap it live:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/page_shad.html">page_shad</a></span><span class="op">(</span>theme_preset <span class="op">=</span> <span class="st">"green"</span><span class="op">)</span></span>
-<span><span class="co"># neutral ramps: slate stone zinc mauve olive mist taupe</span></span>
-<span><span class="co"># accents:       blue green rose violet orange</span></span>
-<span></span>
-<span><span class="co"># server-side, e.g. from a shad_select + shad_switch toolbar</span></span>
-<span><span class="fu"><a href="reference/update_shad_theme.html">update_shad_theme</a></span><span class="op">(</span>preset <span class="op">=</span> <span class="va">input</span><span class="op">$</span><span class="va">preset</span>, dark <span class="op">=</span> <span class="va">input</span><span class="op">$</span><span class="va">dark</span><span class="op">)</span></span></code></pre></div>
-<p>Build a custom palette with <code><a href="reference/shad_theme.html">shad_theme()</a></code>, scope one to a subtree with <code><a href="reference/shad_theme_scope.html">shad_theme_scope()</a></code>, or import tweakcn / shadcn registry JSON with <code><a href="reference/shad_theme_from_registry.html">shad_theme_from_registry()</a></code>.</p>
-<p>Dark mode is driven by <code>.dark</code> / <code>[data-bs-theme="dark"]</code>, so <code><a href="https://rstudio.github.io/bslib/reference/input_dark_mode.html" class="external-link">bslib::input_dark_mode()</a></code> toggles shadshiny components with no extra wiring. See <code><a href="articles/theming.html">vignette("theming")</a></code>.</p>
-</div>
-<div class="section level2">
-<h2 id="example-apps">Example apps<a class="anchor" aria-label="anchor" href="#example-apps"></a>
-</h2>
-<p>Each is a real app, launchable with <code><a href="reference/shad_run_example.html">shad_run_example()</a></code>:</p>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<tbody>
-<tr>
-<td><code>kitchen-sink</code></td>
-<td>Every component, variant and server round-trip</td>
-</tr>
-<tr>
-<td><code>01-auth-onboarding</code></td>
-<td>Tabbed auth card, a 4-step wizard, and input-OTP 2FA</td>
-</tr>
-<tr>
-<td><code>02-analytics-dashboard</code></td>
-<td>Admin console: live chart, date range, command palette, mutable team directory</td>
-</tr>
-<tr>
-<td><code>03-support-chat</code></td>
-<td>Conversation list, stick-to-bottom transcript, composer with attachments</td>
-</tr>
-<tr>
-<td><code>04-storefront</code></td>
-<td>Product page: carousel, variant pickers, add-to-cart sheet, reviews</td>
-</tr>
-<tr>
-<td><code>05-settings-profile</code></td>
-<td>Vertical tabs, profile and notification forms, a live appearance panel</td>
-</tr>
-<tr>
-<td><code>06-docs-reader</code></td>
-<td>Sidebar nav, ⌘K palette, resizable article/TOC split, prev/next paging</td>
-</tr>
-<tr>
-<td><code>07-data-explorer</code></td>
-<td>
-<code><a href="reference/shad_data_table.html">shad_data_table()</a></code> with value boxes and theme-following plots</td>
-</tr>
-<tr>
-<td><code>08-llm-chat</code></td>
-<td>Streaming <code><a href="reference/shad_chat_server.html">shad_chat_server()</a></code>; swap the handler for <code>ellmer</code> to go live (experimental)</td>
-</tr>
-<tr>
-<td><code>09-app-shell</code></td>
-<td>
-<code><a href="reference/shad_page_sidebar.html">shad_page_sidebar()</a></code>, layout primitives, sparklines, a ⌘K palette that navigates, and server-built dialogs</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="section level2">
-<h2 id="guides">Guides<a class="anchor" aria-label="anchor" href="#guides"></a>
-</h2>
-<p><code><a href="articles/shadshiny.html">vignette("shadshiny")</a></code> to get started, then: <code>installation</code>, <code>theming</code>, <code>forms</code>, <code>data-tables</code>, <code>charts</code>, <code>chat</code>, <code>layout</code>, <code>server-api</code>, <code>overlays-and-server</code>, and <code>migrating-inputs</code>, a complete base-Shiny to shadshiny reference. The <a href="https://orijitghosh.github.io/shadshiny/">pkgdown site</a> adds a live component gallery and an icon reference (78 built-in icons; use any other Lucide glyph via <code><a href="reference/shad_icon_raw.html">shad_icon_raw()</a></code>).</p>
-</div>
-<div class="section level2">
-<h2 id="attribution">Attribution<a class="anchor" aria-label="anchor" href="#attribution"></a>
-</h2>
-<p>shadshiny is inspired by and visually compatible with <a href="https://ui.shadcn.com" class="external-link">shadcn/ui</a> (MIT) by shadcn, which itself builds on <a href="https://www.radix-ui.com" class="external-link">Radix UI</a> primitives. <strong>No shadcn/ui or Radix source code is vendored.</strong> All CSS and JavaScript in this package were reimplemented from scratch to be framework-free and Shiny-native.</p>
-<p>Two things do come from other projects:</p>
-<ul>
-<li>The colour token values, for the default theme and the presets, follow those published by shadcn/ui (MIT, copyright shadcn).</li>
-<li>The icons are from <a href="https://lucide.dev" class="external-link">Lucide</a> (ISC, copyright Lucide Icons and Contributors). Some of them derive from <a href="https://feathericons.com" class="external-link">Feather</a> (MIT, copyright Cole Bemis).</li>
-</ul>
-<p>Their licence notices ship with the package in <a href="inst/COPYRIGHTS"><code>inst/COPYRIGHTS</code></a>. shadcn/ui and Radix are trademarks of their respective owners. shadshiny is released under the <a href="LICENSE">MIT License</a>.</p>
+<p>The design comes from <a href="https://ui.shadcn.com" class="external-link">shadcn/ui</a>, which builds on <a href="https://www.radix-ui.com" class="external-link">Radix UI</a>. shadshiny is an independent project and includes no code from either one. The colour values follow shadcn/ui (MIT), and the icons are from <a href="https://lucide.dev" class="external-link">Lucide</a> (ISC), some of them based on <a href="https://feathericons.com" class="external-link">Feather</a> (MIT). Their licence notices are in <a href="inst/COPYRIGHTS"><code>inst/COPYRIGHTS</code></a>.</p>
+<p>shadshiny is released under the <a href="LICENSE">MIT License</a>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
@@ -864,8 +677,6 @@
 <li><a href="https://CRAN.R-project.org/package=shadshiny" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/shadshiny" alt="CRAN downloads"></a></li>
 <li><a href="https://github.com/orijitghosh/shadshiny/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/orijitghosh/shadshiny/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 <li><a href="https://app.codecov.io/gh/orijitghosh/shadshiny" class="external-link"><img src="https://codecov.io/gh/orijitghosh/shadshiny/graph/badge.svg" alt="Codecov test coverage"></a></li>
-<li><a href="https://orijitghosh.github.io/shadshiny/"><img src="https://github.com/orijitghosh/shadshiny/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a></li>
-<li><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a></li>
 </ul>
 </div>
 

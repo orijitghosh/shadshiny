@@ -131,7 +131,7 @@ composer (auto-sizing textarea + send button). Pair with <code><a href="shad_cha
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;script&gt;(function(){var t=document.getElementById('chat-text');if(!t)return;t.addEventListener('keydown',function(e){if(e.key==='Enter'&amp;&amp;!e.shiftKey){e.preventDefault();var b=document.getElementById('chat-send');if(b)b.click();}});})();&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;script&gt;(function(){var t=document.getElementById('chat-text');if(!t)return;t.addEventListener('keydown',function(e){if(e.key==='Enter'&amp;&amp;!e.shiftKey&amp;&amp;!e.isComposing){e.preventDefault();var b=document.getElementById('chat-send');if(b){t.dispatchEvent(new Event('change',{bubbles:true}));b.click();}}});})();&lt;/script&gt;</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

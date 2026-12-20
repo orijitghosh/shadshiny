@@ -71,5 +71,5 @@ shad_chat_ui("chat", height = "60vh", welcome = "How can I help?")
 #>     </div>
 #>   </div>
 #> </div>
-#> <script>(function(){var t=document.getElementById('chat-text');if(!t)return;t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();var b=document.getElementById('chat-send');if(b)b.click();}});})();</script>
+#> <script>(function(){var t=document.getElementById('chat-text');if(!t)return;t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();var b=document.getElementById('chat-send');if(b){t.dispatchEvent(new Event('change',{bubbles:true}));b.click();}}});})();</script>
 ```
