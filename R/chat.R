@@ -62,9 +62,11 @@ shad_chat_ui <- function(id, placeholder = "Message...", height = "60vh",
   )
   with_deps(htmltools::tagList(
     htmltools::tags$div(class = "shad-chat", scroller, composer),
-    # Enter sends, Shift+Enter inserts a newline.
+    # Enter sends, Shift+Enter inserts a newline. The textarea keeps the focus,
+    # so Shiny may still be holding back the latest text: the change event sends
+    # it before the click.
     htmltools::tags$script(htmltools::HTML(sprintf(
-      "(function(){var t=document.getElementById('%s');if(!t)return;t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();var b=document.getElementById('%s');if(b)b.click();}});})();",
+      "(function(){var t=document.getElementById('%s');if(!t)return;t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();var b=document.getElementById('%s');if(b){t.dispatchEvent(new Event('change',{bubbles:true}));b.click();}}});})();",
       ns("text"), ns("send")
     )))
   ))
@@ -189,7 +191,9 @@ shad_chat_server <- function(id, handler, markdown = TRUE, allow_html = FALSE) {
       cancel_stream()
       history <- messages()
       append_msg("user", text)
-      shad_set_value("text", "", session)  # clear composer
+      # Clear the composer. It uses Shiny's native text binding, which
+      # shad_set_value() doesn't reach.
+      shiny::updateTextAreaInput(session, "text", value = "")
 
       setup <- tryCatch({
         reply <- handler(text, history)

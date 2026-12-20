@@ -1,3 +1,19 @@
+# shadshiny (development version)
+
+* Pressing Enter in `shad_chat_ui()` or `shad_chat_workbench_ui()` right after
+  typing now sends the whole message. Before, pressing it within a quarter of a
+  second of the last key lost the message or cut off its end.
+
+* `shad_chat_ui()` now empties its composer after sending. The text used to stay
+  there and become part of the next message. Pressing Enter to accept a word
+  from an input method, as when typing Japanese or Chinese, no longer sends the
+  message.
+
+* The public API is the same as in 0.4.0, with 253 exported functions and 71
+  important signatures. External registry-theme schemas, optional third-party
+  chart integrations and live integrations with external chat stream providers
+  remain outside the stable core boundary.
+
 # shadshiny 0.4.0
 
 * Prepared for a first CRAN release. Every exported help page now has an

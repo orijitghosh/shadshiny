@@ -26,6 +26,23 @@ describe("chat workbench browser controls", () => {
     shad.destroy(root);
   });
 
+  // Shiny holds typed text back until it settles or a change event commits it.
+  test("Enter commits the typed text before it submits", () => {
+    const root = mount(`
+      <div data-shad="chat-prompt">
+        <textarea></textarea><button type="button">Send</button>
+      </div>`);
+    const textarea = root.querySelector("textarea");
+    const events = [];
+    root.addEventListener("change", () => events.push(`change: ${textarea.value}`));
+    root.querySelector("button").addEventListener("click", () => events.push("click"));
+
+    textarea.value = "hello";
+    key(textarea, "Enter");
+    expect(events).toEqual(["change: hello", "click"]);
+    shad.destroy(root);
+  });
+
   test("branch controls emit a namespaced version selection event", () => {
     const root = mount(`
       <div data-shad="chat-branch" data-message-id="answer-1" data-version="2">
